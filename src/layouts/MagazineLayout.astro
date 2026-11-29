@@ -1,0 +1,84 @@
+---
+import '../styles/magazine.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Independent business investigations, financial forensics, and market narratives.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Margin &amp; Myth</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- 顶部报刊报头 -->
+    <header class="masthead">
+      <div class="container">
+        <div class="masthead-meta">
+          <span>ISSUE NO. 01 · NOVEMBER 2026</span>
+          <span>INDEPENDENT BUSINESS &amp; MARKET INVESTIGATIONS</span>
+          <span>EDITION: GLOBAL</span>
+        </div>
+        <div class="masthead-brand">
+          <a href="/">
+            <h1 class="masthead-title">MARGIN <span>&amp;</span> MYTH</h1>
+          </a>
+          <p class="masthead-tagline">Follow the Money. Question the Narrative.</p>
+        </div>
+        <nav class="masthead-nav" aria-label="Primary">
+          <a href="/">Front Page</a>
+          <a href="/#investigations">Investigations</a>
+          <a href="/#the-margin">The Margin</a>
+          <a href="/#ai-silicon">AI &amp; Silicon</a>
+          <a href="https://www.youtube.com/@MarginAndMyth" target="_blank" rel="noopener">
+            YouTube Channel ↗
+          </a>
+          <!-- 后续接入 Beehiiv/Substack 后取消注释即可恢复订阅按钮
+          <a href="/#newsletter" class="cta-sub">Subscribe Free</a>
+          -->
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- 底部出版声明 -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand">MARGIN &amp; MYTH</div>
+          <div>Independent digital publication covering corporate structure, capital flows, and technological power.</div>
+          <div style="margin-top: 8px; color: var(--ink-muted); font-size: 12px;">
+            © 2026 Margin &amp; Myth Editorial. All filings and market figures verified against public disclosures.
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;">
+            Automated Editorial Stack
+          </div>
+          <div style="margin-top: 6px; font-size: 12px; color: var(--ink-muted);">
+            Built with Astro · Deployed on Edge CDN · Companion to @MarginAndMyth
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

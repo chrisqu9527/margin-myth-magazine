@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+import EditorialChart from '../components/EditorialChart.astro';
+
+// 读取全部杂志文章并按日期倒序排列
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  b.data.pubDate.localeCompare(a.data.pubDate)
+);
+
+const leadArticle = allArticles.find((a) => a.data.featured) || allArticles[0];
+const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
+---
+
+<MagazineLayout title="Front Page — Issue 01">
+  <div class="container">
+    <!-- 头版非对称双栏 -->
+    <section class="hero-grid" id="investigations">
+      <article class="hero-lead">
+        <span class="kicker">{leadArticle.data.category} · Cover Story</span>
+        <a href={`/articles/${leadArticle.id}`}>
+          <h1>{leadArticle.data.title}</h1>
+        </a>
+        <p class="dek">{leadArticle.data.subtitle}</p>
+        <div class="byline">
+          <span>By {leadArticle.data.author}</span>
+          <span>·</span>
+          <span>{leadArticle.data.pubDate}</span>
+          <span>·</span>
+          <span>{leadArticle.data.readTime}</span>
+        </div>
+
+        <a href={`/articles/${leadArticle.id}`}>
+          <EditorialChart type={leadArticle.data.coverChartType} />
+        </a>
+
+        {leadArticle.data.keyFigures.length > 0 && (
+          <div class="figures-strip">
+            {leadArticle.data.keyFigures.map((fig) => (
+              <div class="figure-box">
+                <div class="figure-value">{fig.value}</div>
+                <div class="figure-label">{fig.label}</div>
+                <div class="figure-note">{fig.note}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </article>
+
+      <!-- 右侧编辑部精选栏 -->
+      <aside class="sidebar-column" id="the-margin">
+        <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); border-bottom: 1px solid var(--rule-heavy); padding-bottom: 8px;">
+          Editor's Dispatches · Issue 01
+        </div>
+        {otherArticles.map((art) => (
+          <article class="sidebar-story">
+            <span class="kicker">{art.data.category}</span>
+            <a href={`/articles/${art.id}`}>
+              <h3>{art.data.title}</h3>
+            </a>
+            <p>{art.data.subtitle}</p>
+            <div class="byline">
+              <span>{art.data.pubDate}</span>
+              <span>·</span>
+              <span>{art.data.readTime}</span>
+            </div>
+          </article>
+        ))}
+
+        <!-- 编辑部立场卡片 -->
+        <div style="background: var(--bg-subtle); padding: 18px 20px; border-left: 3px solid var(--ink-primary);">
+          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
+            Editorial Note
+          </div>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 0;">
+            Every investigation in Margin &amp; Myth separates public PR myths from financial filings, capital loops, and incentive structures.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 独立站订阅模块已暂隐藏，待内容充实并接入 Beehiiv 后取消注释即可启用 -->
+    {/*
+    <section class="newsletter-band" id="newsletter">
+      <div>
+        <span class="kicker">Weekly Dispatch</span>
+        <h3>One business myth dismantled, every Sunday morning.</h3>
+        <p>
+          Join investors, operators, and analysts reading our evidence-backed briefings. Zero hype, zero sponsored shills. (Ready to connect Beehiiv / Substack).
+        </p>
+      </div>
+      <form
+        class="newsletter-form"
+        onsubmit="event.preventDefault(); alert('创刊原型提示：正式上线时可将此表单直接对接 Beehiiv 或 Substack 订阅接口！');"
+      >
+        <input type="email" placeholder="you@company.com" required aria-label="Email address" />
+        <button type="submit">Join Free</button>
+      </form>
+    </section>
+    */}
+
+    <!-- 全部创刊号文章 3 栏网格 -->
+    <section id="ai-silicon">
+      <div class="section-header">
+        <h2>In This Issue · Complete Archive</h2>
+        <span>{allArticles.length} INVESTIGATIONS PUBLISHED</span>
+      </div>
+      <div class="article-grid">
+        {allArticles.map((art) => (
+          <article class="article-card">
+            <div>
+              <span class="kicker">{art.data.category}</span>
+              <a href={`/articles/${art.id}`}>
+                <h3>{art.data.title}</h3>
+              </a>
+              <p>{art.data.subtitle}</p>
+            </div>
+            <div class="byline" style="border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
+              <span>{art.data.issue}</span>
+              <span>·</span>
+              <span>{art.data.readTime}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</MagazineLayout>

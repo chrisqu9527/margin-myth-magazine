@@ -1,0 +1,14 @@
+{
+  "name": "margin-myth-magazine",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Margin & Myth — 独立英文财经与商业调查数字杂志（Astro 静态站点）",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "astro": "^5.5.0"
+  }
+}

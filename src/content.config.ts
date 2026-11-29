@@ -1,0 +1,30 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// 杂志文章内容集合规范：以后自动化脚本只需向 src/content/articles/ 写入符合此 Frontmatter 的 .md 文件即可自动上线
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    category: z.enum(['Investigations', 'The Margin', 'AI & Silicon', 'Briefings']),
+    issue: z.string().default('Issue 01'),
+    pubDate: z.string(),
+    readTime: z.string(),
+    author: z.string().default('Margin & Myth Editorial'),
+    featured: z.boolean().default(false),
+    coverChartType: z.enum(['openai', 'nvidia', 'china_ai']).default('openai'),
+    keyFigures: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+          note: z.string(),
+        })
+      )
+      .default([]),
+    sources: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { articles };

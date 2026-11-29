@@ -1,0 +1,102 @@
+---
+interface Props {
+  type: 'openai' | 'nvidia' | 'china_ai';
+}
+const { type } = Astro.props;
+---
+
+{type === 'openai' && (
+  <figure class="hero-visual">
+    <svg viewBox="0 0 680 260" width="100%" height="auto" role="img" aria-label="OpenAI valuation vs burn curve">
+      <rect width="680" height="260" fill="#fffdf8" />
+      <text x="20" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#9e2a2b" letter-spacing="1.2">
+        FIG 01. THE VALUATION–BURN DIVERGENCE (ILLUSTRATIVE SCALE)
+      </text>
+      <line x1="20" y1="40" x2="660" y2="40" stroke="#d8d2c5" stroke-width="1" />
+      <!-- 背景网格线 -->
+      <line x1="60" y1="80" x2="640" y2="80" stroke="#efeae0" stroke-width="1" />
+      <line x1="60" y1="130" x2="640" y2="130" stroke="#efeae0" stroke-width="1" />
+      <line x1="60" y1="180" x2="640" y2="180" stroke="#efeae0" stroke-width="1" />
+      <line x1="60" y1="220" x2="640" y2="220" stroke="#161513" stroke-width="1.2" />
+      <!-- 估值柱状图 -->
+      <rect x="95" y="198" width="52" height="22" fill="#d8d2c5" />
+      <rect x="225" y="170" width="52" height="50" fill="#b8b1a3" />
+      <rect x="355" y="118" width="52" height="102" fill="#1d3557" />
+      <rect x="485" y="64" width="52" height="156" fill="#9e2a2b" />
+      <!-- 数值标注 -->
+      <text x="121" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4a4740">$29B</text>
+      <text x="251" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4a4740">$86B</text>
+      <text x="381" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1d3557" font-weight="700">$157B</text>
+      <text x="511" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#9e2a2b" font-weight="700">$300B+</text>
+      <!-- 年份 -->
+      <text x="121" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#767166">2023</text>
+      <text x="251" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#767166">Early 2024</text>
+      <text x="381" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#767166">Late 2024</text>
+      <text x="511" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#161513" font-weight="700">2025–26</text>
+      <!-- 趋势折线 -->
+      <polyline points="121,196 251,168 381,116 511,62" fill="none" stroke="#161513" stroke-width="1.5" stroke-dasharray="4 3" />
+    </svg>
+    <figcaption>Source: Margin &amp; Myth synthesis of public fundraising disclosures and secondary market reports.</figcaption>
+  </figure>
+)}
+
+{type === 'nvidia' && (
+  <figure class="hero-visual">
+    <svg viewBox="0 0 680 240" width="100%" height="auto" role="img" aria-label="Circular AI capital loop diagram">
+      <rect width="680" height="240" fill="#fffdf8" />
+      <text x="20" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#9e2a2b" letter-spacing="1.2">
+        FIG 02. ANATOMY OF THE GPU CAPITAL LOOP
+      </text>
+      <line x1="20" y1="40" x2="660" y2="40" stroke="#d8d2c5" stroke-width="1" />
+      <!-- 三个节点框 -->
+      <rect x="40" y="92" width="160" height="76" fill="#efeae0" stroke="#161513" stroke-width="1.2" />
+      <text x="120" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#161513">CHIP SUPPLIER</text>
+      <text x="120" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#767166">Equity + Debt Backing</text>
+
+      <rect x="260" y="92" width="160" height="76" fill="#fffdf8" stroke="#9e2a2b" stroke-width="1.6" />
+      <text x="340" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#9e2a2b">GPU NEO-CLOUD</text>
+      <text x="340" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#767166">GPU-Backed Credit</text>
+
+      <rect x="480" y="92" width="160" height="76" fill="#efeae0" stroke="#1d3557" stroke-width="1.2" />
+      <text x="560" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1d3557">HYPERSCALER / LAB</text>
+      <text x="560" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#767166">Compute Commitments</text>
+
+      <!-- 连接箭头 -->
+      <line x1="200" y1="118" x2="254" y2="118" stroke="#161513" stroke-width="1.5" />
+      <polygon points="254,113 262,118 254,123" fill="#161513" />
+      <line x1="420" y1="118" x2="474" y2="118" stroke="#161513" stroke-width="1.5" />
+      <polygon points="474,113 482,118 474,123" fill="#161513" />
+      <!-- 底部回流虚线 -->
+      <path d="M 560 168 L 560 205 L 120 205 L 120 174" fill="none" stroke="#9e2a2b" stroke-width="1.5" stroke-dasharray="5 3" />
+      <polygon points="115,176 120,168 125,176" fill="#9e2a2b" />
+      <text x="340" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9e2a2b" font-weight="700">
+        CAPEX ORDERS FLOW BACK AS HARDWARE REVENUE
+      </text>
+    </svg>
+    <figcaption>Diagram: Margin &amp; Myth visual desk. Illustrates vendor-financing structures in modern AI infrastructure.</figcaption>
+  </figure>
+)}
+
+{type === 'china_ai' && (
+  <figure class="hero-visual">
+    <svg viewBox="0 0 680 230" width="100%" height="auto" role="img" aria-label="US vs China AI commercialization paths">
+      <rect width="680" height="230" fill="#fffdf8" />
+      <text x="20" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#9e2a2b" letter-spacing="1.2">
+        FIG 03. TWO DIVERGENT AI EQUILIBRIA
+      </text>
+      <line x1="20" y1="40" x2="660" y2="40" stroke="#d8d2c5" stroke-width="1" />
+      <rect x="30" y="64" width="295" height="140" fill="#efeae0" stroke="#d8d2c5" />
+      <text x="50" y="92" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1d3557">U.S. FRONTIER MODEL</text>
+      <text x="50" y="118" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• Heavy Capex &amp; Closed Weights</text>
+      <text x="50" y="142" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• Valuation Driven by AGI Optionality</text>
+      <text x="50" y="166" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• High Margin SaaS / Enterprise API</text>
+
+      <rect x="355" y="64" width="295" height="140" fill="#fffdf8" stroke="#9e2a2b" />
+      <text x="375" y="92" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#9e2a2b">CHINA EFFICIENCY MODEL</text>
+      <text x="375" y="118" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• Brutal Token Price Wars (-90%)</text>
+      <text x="375" y="142" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• Open-Weight &amp; Distillation Focus</text>
+      <text x="375" y="166" font-family="Newsreader, Georgia, serif" font-size="13" fill="#161513">• Immediate Industrial &amp; App ROI</text>
+    </svg>
+    <figcaption>Framework: Margin &amp; Myth comparative desk, Issue 01.</figcaption>
+  </figure>
+)}

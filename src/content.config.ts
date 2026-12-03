@@ -24,6 +24,16 @@ const articles = defineCollection({
       )
       .default([]),
     sources: z.array(z.string()).default([]),
+    // GEO 可选增强字段：首屏可摘录结论盒与结构化高频问答（向后兼容旧文章）
+    summary: z.string().optional(),
+    faq: z
+      .array(
+        z.object({
+          q: z.string(),
+          a: z.string(),
+        })
+      )
+      .default([]),
   }),
 });
 

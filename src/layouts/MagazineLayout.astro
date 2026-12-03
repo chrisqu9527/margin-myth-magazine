@@ -4,12 +4,40 @@ import '../styles/magazine.css';
 interface Props {
   title: string;
   description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  author?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title,
   description = 'Independent business investigations, financial forensics, and market narratives.',
+  canonicalPath,
+  ogType = 'website',
+  publishedTime,
+  author = 'Margin & Myth Editorial',
+  jsonLd,
 } = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || 'https://margin.chrisqulab.com').replace(/\/$/, '');
+const pathPart = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = `${siteUrl}${pathPart.startsWith('/') ? pathPart : `/${pathPart}`}`;
+
+// 全站机构与出版物基础结构化数据，强化 Google E-E-A-T 与 AI 实体识别
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsMediaOrganization',
+  name: 'Margin & Myth',
+  url: siteUrl,
+  description:
+    'Independent digital publication covering corporate structure, capital flows, financial forensics, and geopolitical economics.',
+  sameAs: ['https://www.youtube.com/@MarginAndMyth'],
+};
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [orgSchema, ...extraSchemas];
 ---
 
 <!doctype html>
@@ -19,6 +47,31 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} | Margin &amp; Myth</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Margin &amp; Myth RSS Feed" href={`${siteUrl}/rss.xml`} />
+
+    <!-- Open Graph 与社交卡片元数据 -->
+    <meta property="og:site_name" content="Margin &amp; Myth" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={`${title} | Margin & Myth`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && author && <meta property="article:author" content={author} />}
+
+    <!-- Twitter / X 卡片元数据 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | Margin & Myth`} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- JSON-LD 结构化数据（SEO + GEO） -->
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +84,7 @@ const {
     <header class="masthead">
       <div class="container">
         <div class="masthead-meta">
-          <span>ISSUE NO. 01 · NOVEMBER 2026</span>
+          <span>ISSUE NO. 01 · 2026</span>
           <span>INDEPENDENT BUSINESS &amp; MARKET INVESTIGATIONS</span>
           <span>EDITION: GLOBAL</span>
         </div>
@@ -46,12 +99,10 @@ const {
           <a href="/#investigations">Investigations</a>
           <a href="/#the-margin">The Margin</a>
           <a href="/#ai-silicon">AI &amp; Silicon</a>
+          <a href="/about">About &amp; Methodology</a>
           <a href="https://www.youtube.com/@MarginAndMyth" target="_blank" rel="noopener">
             YouTube Channel ↗
           </a>
-          <!-- 后续接入 Beehiiv/Substack 后取消注释即可恢复订阅按钮
-          <a href="/#newsletter" class="cta-sub">Subscribe Free</a>
-          -->
         </nav>
       </div>
     </header>
@@ -72,10 +123,13 @@ const {
         </div>
         <div style="text-align: right;">
           <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;">
-            Automated Editorial Stack
+            Editorial &amp; Syndication
           </div>
-          <div style="margin-top: 6px; font-size: 12px; color: var(--ink-muted);">
-            Built with Astro · Deployed on Edge CDN · Companion to @MarginAndMyth
+          <div style="margin-top: 6px; font-size: 12px; color: var(--ink-muted); display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap;">
+            <a href="/about">Methodology</a>
+            <a href="/rss.xml">RSS Feed</a>
+            <a href="/llms.txt">LLMs Index</a>
+            <a href="/sitemap.xml">Sitemap</a>
           </div>
         </div>
       </div>

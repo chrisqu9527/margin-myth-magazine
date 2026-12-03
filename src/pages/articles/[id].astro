@@ -7,33 +7,112 @@ export async function getStaticPaths() {
   const articles = await getCollection('articles');
   return articles.map((article) => ({
     params: { id: article.id },
-    props: { article },
+    props: { article, allArticles: articles },
   }));
 }
 
-const { article } = Astro.props;
+const { article, allArticles } = Astro.props;
 const { Content } = await render(article);
+
+const siteUrl = (Astro.site?.toString() || 'https://margin.chrisqulab.com').replace(/\/$/, '');
+const articleUrl = `${siteUrl}/articles/${article.id}`;
+
+// 计算相关阅读（优先同栏目，其次按发布日期倒序补足 3 篇，强化站内互链）
+const relatedArticles = [
+  ...allArticles.filter((a) => a.id !== article.id && a.data.category === article.data.category),
+  ...allArticles
+    .filter((a) => a.id !== article.id && a.data.category !== article.data.category)
+    .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate)),
+].slice(0, 3);
+
+// 构建文章级 JSON-LD 结构化数据（NewsArticle + BreadcrumbList + 可选 FAQPage）
+const articleSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.data.title,
+    description: article.data.summary || article.data.subtitle,
+    datePublished: `${article.data.pubDate}T08:00:00Z`,
+    dateModified: `${article.data.pubDate}T08:00:00Z`,
+    author: {
+      '@type': 'Organization',
+      name: article.data.author,
+      url: `${siteUrl}/about`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Margin & Myth',
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    articleSection: article.data.category,
+    citation: article.data.sources,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Front Page', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: article.data.category, item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 3, name: article.data.title, item: articleUrl },
+    ],
+  },
+];
+
+if (article.data.faq && article.data.faq.length > 0) {
+  articleSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.data.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  });
+}
 ---
 
-<MagazineLayout title={article.data.title} description={article.data.subtitle}>
+<MagazineLayout
+  title={article.data.title}
+  description={article.data.summary || article.data.subtitle}
+  canonicalPath={`/articles/${article.id}`}
+  ogType="article"
+  publishedTime={`${article.data.pubDate}T08:00:00Z`}
+  author={article.data.author}
+  jsonLd={articleSchemas}
+>
   <div class="container">
     <article class="article-wrap">
-      <div style="margin-bottom: 18px; font-family: var(--font-mono); font-size: 11.5px;">
+      <nav aria-label="Breadcrumb" style="margin-bottom: 18px; font-family: var(--font-mono); font-size: 11.5px;">
         <a href="/">← BACK TO FRONT PAGE</a>
-      </div>
+      </nav>
 
       <header class="article-header">
         <span class="kicker">{article.data.category} · {article.data.issue}</span>
         <h1>{article.data.title}</h1>
         <p class="dek">{article.data.subtitle}</p>
         <div class="byline">
-          <span>By {article.data.author}</span>
+          <span>By <a href="/about">{article.data.author}</a></span>
           <span>·</span>
-          <span>{article.data.pubDate}</span>
+          <time datetime={article.data.pubDate}>{article.data.pubDate}</time>
           <span>·</span>
           <span>{article.data.readTime}</span>
         </div>
       </header>
+
+      <!-- 首屏 GEO 摘要框（Executive Summary / Answer Capsule） -->
+      {article.data.summary && (
+        <section class="summary-capsule" aria-label="Executive Summary">
+          <div class="summary-kicker">EXECUTIVE SUMMARY</div>
+          <p>{article.data.summary}</p>
+        </section>
+      )}
 
       <EditorialChart type={article.data.coverChartType} />
 
@@ -53,6 +132,21 @@ const { Content } = await render(article);
         <Content />
       </div>
 
+      <!-- 结构化高频问答（FAQ，同步输出 FAQPage Schema） -->
+      {article.data.faq && article.data.faq.length > 0 && (
+        <section class="faq-section" aria-label="Frequently Asked Questions">
+          <h3>Key Questions &amp; Brief Answers</h3>
+          <div class="faq-list">
+            {article.data.faq.map((item) => (
+              <div class="faq-item">
+                <h4>{item.q}</h4>
+                <p>{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {article.data.sources.length > 0 && (
         <aside class="sources-box">
           <h3>Sources &amp; Research Notes</h3>
@@ -62,6 +156,22 @@ const { Content } = await render(article);
             ))}
           </ul>
         </aside>
+      )}
+
+      <!-- 站内互链：相关深度调查 -->
+      {relatedArticles.length > 0 && (
+        <section class="related-section" aria-label="Related Investigations">
+          <div class="related-header">RELATED INVESTIGATIONS</div>
+          <div class="related-grid">
+            {relatedArticles.map((rel) => (
+              <a class="related-card" href={`/articles/${rel.id}`}>
+                <span class="related-kicker">{rel.data.category} · {rel.data.pubDate}</span>
+                <h4>{rel.data.title}</h4>
+                <p>{rel.data.subtitle}</p>
+              </a>
+            ))}
+          </div>
+        </section>
       )}
     </article>
   </div>

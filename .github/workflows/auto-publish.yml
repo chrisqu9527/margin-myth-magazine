@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          gh pr comment "$PR_NUMBER" --body "✅ Astro 构建与 Frontmatter 体检全部通过，正在自动合并到 \`main\` 并触发线上发布（约 30 秒后可在 https://marginandmyth.com 查看）。"
+          gh pr comment "$PR_NUMBER" --body "✅ Astro 构建与 Frontmatter 体检全部通过，正在自动合并到 \`main\` 并触发线上发布（约 30 秒后可在 https://margin.chrisqulab.com 查看）。"
           gh pr merge "$PR_NUMBER" --squash --delete-branch
 
       - name: 体检失败：拦截合并并留言提醒

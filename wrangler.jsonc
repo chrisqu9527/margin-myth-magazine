@@ -1,0 +1,13 @@
+{
+  "name": "margin-myth-magazine",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "margin.chrisqulab.com",
+      "custom_domain": true
+    }
+  ]
+}

@@ -16,6 +16,15 @@ const { Content } = await render(article);
 
 const siteUrl = (Astro.site?.toString() || 'https://margin.chrisqulab.com').replace(/\/$/, '');
 const articleUrl = `${siteUrl}/articles/${article.id}`;
+const resolvedCoverImage = article.data.coverImage
+  ? `${siteUrl}${article.data.coverImage.startsWith('/') ? article.data.coverImage : `/${article.data.coverImage}`}`
+  : undefined;
+const legacyChartIds = new Set([
+  'openai-trillion-dollar-paradox',
+  'nvidia-circular-economy',
+  'two-bubbles-one-chip',
+]);
+const showLegacyChart = !article.data.coverImage && legacyChartIds.has(article.id);
 
 // 计算相关阅读（优先同栏目，其次按发布日期倒序补足 3 篇，强化站内互链）
 const relatedArticles = [
@@ -32,6 +41,7 @@ const articleSchemas: Array<Record<string, unknown>> = [
     '@type': 'NewsArticle',
     headline: article.data.title,
     description: article.data.summary || article.data.subtitle,
+    ...(resolvedCoverImage ? { image: [resolvedCoverImage] } : {}),
     datePublished: `${article.data.pubDate}T08:00:00Z`,
     dateModified: `${article.data.pubDate}T08:00:00Z`,
     author: {
@@ -83,6 +93,7 @@ if (article.data.faq && article.data.faq.length > 0) {
   description={article.data.summary || article.data.subtitle}
   canonicalPath={`/articles/${article.id}`}
   ogType="article"
+  ogImage={article.data.coverImage}
   publishedTime={`${article.data.pubDate}T08:00:00Z`}
   author={article.data.author}
   jsonLd={articleSchemas}
@@ -114,7 +125,18 @@ if (article.data.faq && article.data.faq.length > 0) {
         </section>
       )}
 
-      <EditorialChart type={article.data.coverChartType} />
+      {article.data.coverImage ? (
+        <figure class="article-cover-figure">
+          <img
+            class="cover-media-img"
+            src={article.data.coverImage}
+            alt={article.data.coverAlt || article.data.title}
+            loading="eager"
+          />
+        </figure>
+      ) : showLegacyChart ? (
+        <EditorialChart type={article.data.coverChartType as 'openai' | 'nvidia' | 'china_ai'} />
+      ) : null}
 
       {article.data.keyFigures.length > 0 && (
         <div class="figures-strip" style="margin-bottom: 32px;">

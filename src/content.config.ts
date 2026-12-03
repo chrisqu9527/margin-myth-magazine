@@ -13,7 +13,10 @@ const articles = defineCollection({
     readTime: z.string(),
     author: z.string().default('Margin & Myth Editorial'),
     featured: z.boolean().default(false),
-    coverChartType: z.enum(['openai', 'nvidia', 'china_ai']).default('openai'),
+    coverChartType: z.enum(['openai', 'nvidia', 'china_ai', 'none']).default('none'),
+    // 专属通俗插画/封面图路径（如 /images/articles/<slug>.jpg），优先于预设图表展示
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
     keyFigures: z
       .array(
         z.object({

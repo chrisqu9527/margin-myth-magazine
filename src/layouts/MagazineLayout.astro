@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   publishedTime?: string;
   author?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -16,6 +17,7 @@ const {
   description = 'Independent business investigations, financial forensics, and market narratives.',
   canonicalPath,
   ogType = 'website',
+  ogImage,
   publishedTime,
   author = 'Margin & Myth Editorial',
   jsonLd,
@@ -24,6 +26,11 @@ const {
 const siteUrl = (Astro.site?.toString() || 'https://margin.chrisqulab.com').replace(/\/$/, '');
 const pathPart = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteUrl}${pathPart.startsWith('/') ? pathPart : `/${pathPart}`}`;
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : undefined;
 
 // 全站机构与出版物基础结构化数据，强化 Google E-E-A-T 与 AI 实体识别
 const orgSchema = {
@@ -57,6 +64,7 @@ const allSchemas = [orgSchema, ...extraSchemas];
     <meta property="og:title" content={`${title} | Margin & Myth`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
     )}
@@ -66,6 +74,7 @@ const allSchemas = [orgSchema, ...extraSchemas];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${title} | Margin & Myth`} />
     <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
 
     <!-- JSON-LD 结构化数据（SEO + GEO） -->
     {allSchemas.map((schema) => (

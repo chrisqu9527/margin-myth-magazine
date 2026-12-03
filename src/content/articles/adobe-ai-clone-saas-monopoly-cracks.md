@@ -7,7 +7,9 @@ pubDate: "2026-12-03"
 readTime: "10 MIN READ"
 author: "Margin & Myth Editorial"
 featured: true
-coverChartType: "openai"
+coverChartType: "none"
+coverImage: "/images/articles/adobe-ai-clone-saas-monopoly-cracks.svg"
+coverAlt: "Lightweight AI paper planes cracking open an expensive SaaS subscription paywall"
 keyFigures:
   - label: "DOJ Adobe Penalty"
     value: "$150M"

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Lightweight AI tools cracking open an expensive SaaS subscription paywall">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ec"/>
+      <stop offset="100%" stop-color="#ece5d5"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4c95d" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f7f4ec" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 奶油报刊纸底与柔和装饰网格 -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <g stroke="#dfd7c5" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="135" x2="1200" y2="135"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+  </g>
+
+  <!-- 左侧：厚重的红色高价订阅收费墙 -->
+  <g id="paywall">
+    <rect x="110" y="95" width="380" height="485" rx="8" fill="#9e2a2b" stroke="#161513" stroke-width="4"/>
+    <!-- 砖块纹理 -->
+    <g stroke="#7a1d1e" stroke-width="2.5">
+      <line x1="110" y1="175" x2="490" y2="175"/>
+      <line x1="110" y1="255" x2="490" y2="255"/>
+      <line x1="110" y1="335" x2="490" y2="335"/>
+      <line x1="110" y1="415" x2="490" y2="415"/>
+      <line x1="110" y1="495" x2="490" y2="495"/>
+      <line x1="235" y1="95" x2="235" y2="175"/>
+      <line x1="365" y1="95" x2="365" y2="175"/>
+      <line x1="175" y1="175" x2="175" y2="255"/>
+      <line x1="315" y1="175" x2="315" y2="255"/>
+      <line x1="235" y1="255" x2="235" y2="335"/>
+      <line x1="375" y1="255" x2="375" y2="335"/>
+      <line x1="185" y1="335" x2="185" y2="415"/>
+      <line x1="325" y1="335" x2="325" y2="415"/>
+      <line x1="245" y1="415" x2="245" y2="495"/>
+      <line x1="385" y1="415" x2="385" y2="495"/>
+    </g>
+
+    <!-- 墙面大锁 -->
+    <g transform="translate(230, 235)">
+      <path d="M22 45 V18 C22 -8, 88 -8, 88 18 V45" fill="none" stroke="#161513" stroke-width="10" stroke-linecap="round"/>
+      <rect x="5" y="42" width="100" height="84" rx="10" fill="#f7f4ec" stroke="#161513" stroke-width="4"/>
+      <circle cx="55" cy="78" r="11" fill="#161513"/>
+      <path d="M51 84 L47 106 H63 L59 84 Z" fill="#161513"/>
+    </g>
+
+    <!-- 被敲开的金色裂口 -->
+    <polygon points="490,220 435,285 462,310 398,370 465,392 430,455 490,480" fill="#f7f4ec" stroke="#161513" stroke-width="3.5" stroke-linejoin="round"/>
+    <polyline points="435,285 385,260 358,282" fill="none" stroke="#161513" stroke-width="3" stroke-linecap="round"/>
+    <polyline points="398,370 345,388" fill="none" stroke="#161513" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 裂口透出的暖光 -->
+  <polygon points="488,225 940,115 940,565 488,475" fill="url(#glowGrad)" opacity="0.45"/>
+
+  <!-- 右侧：飞出来的轻巧 AI 纸飞机与创意工具 -->
+  <!-- 纸飞机 1（主力突破） -->
+  <g transform="translate(555, 295) rotate(-12)">
+    <polygon points="0,35 165,0 45,65" fill="#1d3557" stroke="#161513" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="45,65 165,0 75,92" fill="#457b9d" stroke="#161513" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="45,65 75,92 55,98" fill="#161513"/>
+  </g>
+
+  <!-- 纸飞机 2 -->
+  <g transform="translate(765, 175) rotate(-8) scale(0.72)">
+    <polygon points="0,35 165,0 45,65" fill="#e9c46a" stroke="#161513" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="45,65 165,0 75,92" fill="#f4a261" stroke="#161513" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 自由飘出的创意几何图形与画笔/镜头意象 -->
+  <g stroke="#161513" stroke-width="3.5" stroke-linejoin="round">
+    <!-- 相机小图标 -->
+    <g transform="translate(825, 365) rotate(8)">
+      <rect x="0" y="16" width="110" height="72" rx="10" fill="#fffdf8"/>
+      <path d="M26 16 L38 2 H72 L84 16 Z" fill="#1d3557"/>
+      <circle cx="55" cy="52" r="22" fill="#9e2a2b"/>
+      <circle cx="55" cy="52" r="9" fill="#f7f4ec"/>
+    </g>
+
+    <!-- 贝塞尔曲线与钢笔锚点 -->
+    <path d="M590,485 C670,415 740,545 845,495" fill="none" stroke="#1d3557" stroke-width="4" stroke-dasharray="9 7"/>
+    <rect x="582" y="477" width="16" height="16" fill="#e9c46a"/>
+    <rect x="837" y="487" width="16" height="16" fill="#e9c46a"/>
+
+    <!-- 飘散的红色碎砖 -->
+    <polygon points="518,215 552,202 560,228 525,238" fill="#9e2a2b"/>
+    <polygon points="535,440 568,452 555,478 522,464" fill="#9e2a2b"/>
+    <polygon points="620,235 642,226 648,246 626,253" fill="#9e2a2b"/>
+
+    <!-- 星光与气泡点缀 -->
+    <path d="M975,260 L983,282 L1005,290 L983,298 L975,320 L967,298 L945,290 L967,282 Z" fill="#e9c46a"/>
+    <circle cx="1015" cy="430" r="18" fill="#457b9d"/>
+    <circle cx="715" cy="145" r="12" fill="#9e2a2b"/>
+  </g>
+</svg>

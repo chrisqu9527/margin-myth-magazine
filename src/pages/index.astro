@@ -12,9 +12,16 @@ const leadArticle = allArticles.find((a) => a.data.featured) || allArticles[0];
 const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
 // 右侧栏固定只展示最新 3 篇，保持首屏左右高度视觉平衡；全部文章在下方三栏网格完整展示
 const sidebarArticles = otherArticles.slice(0, 3);
+// 仅创刊号原配 3 篇保留预设数据图，其余文章优先展示专属通俗插画封面
+const legacyChartIds = new Set([
+  'openai-trillion-dollar-paradox',
+  'nvidia-circular-economy',
+  'two-bubbles-one-chip',
+]);
+const showLeadLegacyChart = !leadArticle.data.coverImage && legacyChartIds.has(leadArticle.id);
 ---
 
-<MagazineLayout title="Front Page — Issue 01">
+<MagazineLayout title="Front Page — Issue 01" ogImage={leadArticle.data.coverImage}>
   <div class="container">
     <!-- 头版非对称双栏 -->
     <section class="hero-grid" id="investigations">
@@ -32,9 +39,20 @@ const sidebarArticles = otherArticles.slice(0, 3);
           <span>{leadArticle.data.readTime}</span>
         </div>
 
-        <a href={`/articles/${leadArticle.id}`}>
-          <EditorialChart type={leadArticle.data.coverChartType} />
-        </a>
+        {leadArticle.data.coverImage ? (
+          <a href={`/articles/${leadArticle.id}`} class="cover-media-link">
+            <img
+              class="cover-media-img"
+              src={leadArticle.data.coverImage}
+              alt={leadArticle.data.coverAlt || leadArticle.data.title}
+              loading="eager"
+            />
+          </a>
+        ) : showLeadLegacyChart ? (
+          <a href={`/articles/${leadArticle.id}`}>
+            <EditorialChart type={leadArticle.data.coverChartType as 'openai' | 'nvidia' | 'china_ai'} />
+          </a>
+        ) : null}
 
         {leadArticle.data.keyFigures.length > 0 && (
           <div class="figures-strip">
@@ -111,6 +129,21 @@ const sidebarArticles = otherArticles.slice(0, 3);
         {allArticles.map((art) => (
           <article class="article-card">
             <div>
+              {art.data.coverImage ? (
+                <a href={`/articles/${art.id}`} class="card-thumb-link">
+                  <img
+                    class="card-thumb-img"
+                    src={art.data.coverImage}
+                    alt={art.data.coverAlt || art.data.title}
+                    loading="lazy"
+                  />
+                </a>
+              ) : art.data.keyFigures.length > 0 ? (
+                <a href={`/articles/${art.id}`} class="card-stat-banner">
+                  <span class="card-stat-num">{art.data.keyFigures[0].value}</span>
+                  <span class="card-stat-label">{art.data.keyFigures[0].label}</span>
+                </a>
+              ) : null}
               <span class="kicker">{art.data.category}</span>
               <a href={`/articles/${art.id}`}>
                 <h3>{art.data.title}</h3>

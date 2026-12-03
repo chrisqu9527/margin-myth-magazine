@@ -685,3 +685,68 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---------- 通俗杂志封面图与文章卡片视觉头图 ---------- */
+.cover-media-link,
+.article-cover-figure {
+  display: block;
+  margin: 0 0 24px;
+}
+
+.cover-media-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--rule-hairline);
+  background: var(--bg-subtle);
+}
+
+.card-thumb-link {
+  display: block;
+  margin: -22px -22px 16px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.card-thumb-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.article-card:hover .card-thumb-img {
+  transform: scale(1.03);
+}
+
+.card-stat-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -22px -22px 16px;
+  padding: 12px 18px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--rule-hairline);
+  border-top: 3px solid var(--accent-crimson);
+}
+
+.card-stat-num {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent-crimson);
+  line-height: 1;
+}
+
+.card-stat-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  text-align: right;
+}

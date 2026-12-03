@@ -24,6 +24,7 @@ sources:
   - "Arab Center Washington DC, Water Conflict Between Egypt and Ethiopia (June 16, 2020)"
   - "weASPiRE, The 1959 Agreement for the Full Utilization of the Nile Waters (February 2022)"
   - "Johnny Harris, Why Egypt Guards This River With an Army (November 7, 2026)"
+coverImage: "/images/articles/nile-dam-egypt-ethiopia-water-bargain.svg"
 ---
 
 Drive past the newly irrigated farmland stretching into Egypt's western desert and you encounter an eerie sight. High concrete walls topped with razor wire surround ordinary agricultural plots. Armed guards man security checkpoints outside pumping stations, inspecting vehicles as if they were approaching a nuclear reactor or a disputed international border. In a country that receives roughly 2.5 centimeters of rainfall per year, they are guarding water.

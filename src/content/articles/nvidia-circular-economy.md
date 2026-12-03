@@ -22,6 +22,7 @@ sources:
   - "NVIDIA Corporation Form 10-K and quarterly revenue concentration footnotes."
   - "Public debt filings of specialized GPU cloud providers (neo-clouds)."
   - "Topic signal inspired by YouTube radar outlier tracking (2.59x channel median)."
+coverImage: "/images/articles/nvidia-circular-economy.svg"
 ---
 
 Every gold rush produces one unforgettable legend: the merchant who sold shovels instead of digging for ore. In the artificial intelligence era, NVIDIA did not just sell the shovels—it designed the quarry, patented the software to operate the machinery, and increasingly helped finance the miners themselves.

@@ -24,6 +24,7 @@ sources:
   - "Library of Congress, Irish Identity, Influence and Opportunity (Historical Archive)"
   - "History.com, How Stereotypes of the Irish Evolved From Criminals to Cops (December 18, 2017)"
   - "Vox, The Paradox of Latino ICE Agents (November 25, 2026)"
+coverImage: "/images/articles/latino-ice-agents-paycheck-paradox.svg"
 ---
 
 In July 2025, the U.S. Department of Homeland Security launched a wartime-style recruitment campaign modeled on World War I Uncle Sam posters. Congress had just expanded Immigration and Customs Enforcement's budget from $10 billion to $85 billion, making ICE the most heavily funded federal law-enforcement agency in the United States. Within twelve months, the agency expanded its workforce by 120%, jumping from 10,000 to 22,000 agents.

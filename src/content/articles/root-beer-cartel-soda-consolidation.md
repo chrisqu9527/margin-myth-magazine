@@ -23,6 +23,7 @@ sources:
   - "Company Man, The Root Beer Wars (November 18, 2026)"
   - "Sprecher Brewing Company, The History of Root Beer (December 2021)"
   - "Chowhound, The Actual Reason You Can't Buy Real Root Beer Anymore (July 2025)"
+coverImage: "/images/articles/root-beer-cartel-soda-consolidation.svg"
 ---
 
 Walk down any American supermarket beverage aisle and root beer looks like a peaceful relic. Three familiar cans sit side by side: A&W, Barq's, and Mug. Together they represent barely 3% of the U.S. soft drink market, a nostalgic niche that rarely travels outside North America. Yet behind those three labels sits one of the cleanest oligopolies in consumer packaged goods.

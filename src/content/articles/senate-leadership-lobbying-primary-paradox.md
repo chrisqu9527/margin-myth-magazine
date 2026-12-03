@@ -23,6 +23,7 @@ sources:
   - "Democracy Now!, Sen. Van Hollen Criticizes Schumer for Siding With AIPAC and Crypto Lobbies (November 12, 2026)"
   - "Sludge, Schumer Lines Up Behind Centrists in Senate Primaries (October 17, 2025)"
   - "Emerald Book, Federal Election Commission Tracking of 2026 Michigan Senate Primary (November 2, 2026)"
+coverImage: "/images/articles/senate-leadership-lobbying-primary-paradox.svg"
 ---
 
 Whenever an American political party loses touch with its own voters, Washington consultants reach for the same painless diagnosis. They call it a "communications problem." In November 2026, when [an interviewer asked Maryland Senator Chris Van Hollen](https://www.youtube.com/watch?v=UdZfp6Bci1Y) whether Senate Democratic Leader Chuck Schumer's failings were a matter of tactics or messaging, Van Hollen rejected the premise on the spot. The problem, he argued, was neither tactics nor spin. It was who leadership had chosen to fight for.

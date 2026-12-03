@@ -26,6 +26,7 @@ sources:
   - "The OpenAI Files, Restructuring Concerns & Profit Cap Timeline"
   - "ProPublica Nonprofit Explorer, Mozilla Foundation Form 990 (FY2024)"
   - "MagnatesMedia, The INSANE Truth About OpenAI (August 22, 2025)"
+coverImage: "/images/articles/openai-nonprofit-mirage.svg"
 ---
 
 When an interviewer asked Sam Altman why the public should trust him with extraordinary technological power, [his answer lasted three words](https://www.youtube.com/watch?v=dsDcQmJHwQc): "Um, you shouldn't." In March 2025, investors handed that same executive [$40 billion at a $300 billion valuation](https://openai.com/index/march-funding-updates/), the largest private technology financing in history. Few sentences in modern business capture a wider gap between public candor and institutional gravity.

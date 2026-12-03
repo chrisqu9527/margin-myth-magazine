@@ -22,6 +22,7 @@ sources:
   - "OpenAI corporate governance updates and public restructuring filings (2024–2026)."
   - "Microsoft Form 10-K disclosures on strategic AI cloud commitments."
   - "Topic signal inspired by YouTube radar outlier tracking (2.82x channel median)."
+coverImage: "/images/articles/openai-trillion-dollar-paradox.svg"
 ---
 
 In December 2015, a small group of Silicon Valley founders signed a manifesto promising that artificial general intelligence should never be owned by a single profit-maximizing corporation. A decade later, that very organization sits at the center of the largest private capital formation cycle since the American railroad boom.

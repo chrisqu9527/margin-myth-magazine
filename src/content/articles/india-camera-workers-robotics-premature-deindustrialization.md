@@ -23,6 +23,7 @@ sources:
   - "Objectways, Egocentric Data Collection Fuels AI Robotics Growth in India (April 27, 2026)"
   - "ExplainX, Indian Workers Wear Cameras to Train AI Robots (June 29, 2026)"
   - "Economics Explained, AI Is Speedrunning India's Economic Demise (November 25, 2026)"
+coverImage: "/images/articles/india-camera-workers-robotics-premature-deindustrialization.svg"
 ---
 
 Every morning across textile towns in southern India and model apartments furnished solely for filming, thousands of workers strap small cameras to their foreheads and get to work. They fold aprons, guide cloth under sewing needles, chop onions, and pack cardboard boxes, repeating the exact same motions hour after hour. If a worker's fingers drift outside the lens, the headset barks a flat automated warning: "hands not detected."

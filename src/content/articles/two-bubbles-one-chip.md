@@ -22,6 +22,7 @@ sources:
   - "Public API pricing schedules across major U.S. and Chinese cloud providers."
   - "Industry venture funding reports covering Asia-Pacific vs. North American AI startups."
   - "Topic signal inspired by YouTube radar outlier tracking (2.14x channel median)."
+coverImage: "/images/articles/two-bubbles-one-chip.svg"
 ---
 
 Observers in San Francisco often view global AI competition through a single lens: who owns the largest cluster of cutting-edge chips. That metric tells half the story. The other half is unfolding in an economic experiment across the Pacific, where capital constraints and fierce domestic price wars popped the early foundation-model bubble years ahead of schedule.

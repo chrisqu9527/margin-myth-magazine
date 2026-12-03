@@ -23,6 +23,7 @@ sources:
   - "Atlantic Council, Vision 2030 and Women in the Saudi Economy (October 16, 2024)"
   - "Vision 2030 Analysis, Saudi Women Workforce Progress and PIF Metrics (May 2026)"
   - "VisualPolitik EN, The Iran War Is Breaking The Pact That Keeps MBS In Power (November 17, 2026)"
+coverImage: "/images/articles/saudi-vision-2030-mbs-social-pact.svg"
 ---
 
 When Saudi Arabia unveiled The Line, the mirrored centerpiece of its futuristic NEOM megacity, the blueprint called for a 170-kilometer urban corridor slicing straight across the northwestern desert. By 2026, sovereign budget math had trimmed the initial phase down to roughly 2.4 kilometers. That ninety-eight-percent contraction tells a larger story than architectural overreach. It measures the exact distance between peacetime ambition and wartime capital reality.

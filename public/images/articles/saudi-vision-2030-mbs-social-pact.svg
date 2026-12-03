@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A glass futuristic skyline rising over desert oil dunes balanced on a giant hourglass">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 沙漠金色沙丘 -->
+  <path d="M0 500 Q280 420 560 495 T1200 470 L1200 675 L0 675 Z" fill="#e9c46a" stroke="#161513" stroke-width="4"/>
+  <!-- 左侧：黑色石油钻塔与原油滴 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <polygon points="150,515 215,245 280,515" fill="none" stroke-width="6"/>
+    <line x1="172" y1="425" x2="258" y2="425"/>
+    <line x1="188" y1="350" x2="242" y2="350"/>
+    <line x1="150" y1="515" x2="250" y2="350"/>
+    <line x1="280" y1="515" x2="180" y2="350"/>
+    <path d="M215 150 C215 150, 245 198, 245 218 C245 235, 232 246, 215 246 C198 246, 185 235, 185 218 C185 198, 215 150, 215 150 Z" fill="#161513"/>
+  </g>
+  <!-- 中央：巨大沙漏象征时间窗口 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round" transform="translate(495, 155)">
+    <rect x="0" y="0" width="210" height="22" rx="6" fill="#9e2a2b"/>
+    <rect x="0" y="340" width="210" height="22" rx="6" fill="#9e2a2b"/>
+    <polygon points="22,22 188,22 115,181 95,181" fill="#fffdf8"/>
+    <polygon points="95,181 115,181 188,340 22,340" fill="#fffdf8"/>
+    <polygon points="55,112 155,112 112,181 98,181" fill="#e9c46a"/>
+    <polygon points="50,340 160,340 105,255" fill="#9e2a2b"/>
+    <line x1="105" y1="181" x2="105" y2="265" stroke="#9e2a2b" stroke-width="4" stroke-dasharray="6 6"/>
+  </g>
+  <!-- 右侧：线性未来镜面摩天城与裂纹 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="815" y="135" width="95" height="365" fill="#1d3557"/>
+    <rect x="910" y="195" width="85" height="305" fill="#457b9d"/>
+    <rect x="995" y="255" width="80" height="245" fill="#fffdf8"/>
+    <!-- 玻璃反光斜线 -->
+    <line x1="835" y1="185" x2="890" y2="145" stroke="#fffdf8" stroke-width="3"/>
+    <line x1="835" y1="245" x2="890" y2="205" stroke="#fffdf8" stroke-width="3"/>
+    <!-- 红色警报闪电裂纹 -->
+    <polyline points="860,290 895,335 872,365 922,420" fill="none" stroke="#9e2a2b" stroke-width="5"/>
+  </g>
+</svg>

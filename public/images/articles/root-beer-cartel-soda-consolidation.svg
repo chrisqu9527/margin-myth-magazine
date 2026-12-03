@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Three giant corporate sleeves dividing a vintage root beer bottle on a grocery shelf">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 超市货架横板 -->
+  <rect x="90" y="545" width="1020" height="24" rx="4" fill="#1d3557" stroke="#161513" stroke-width="4"/>
+  <!-- 中央复古根汁汽水玻璃瓶 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <path d="M555 120 H645 V215 C645 255, 705 280, 705 340 V545 H495 V340 C495 280, 555 255, 555 215 Z" fill="#9e2a2b"/>
+    <!-- 瓶盖 -->
+    <rect x="545" y="96" width="110" height="28" rx="5" fill="#e9c46a"/>
+    <!-- 复古酒标 -->
+    <rect x="515" y="345" width="170" height="130" rx="8" fill="#fffdf8"/>
+    <rect x="530" y="362" width="140" height="96" rx="4" fill="#f7f4ec" stroke="#9e2a2b" stroke-width="3"/>
+    <circle cx="600" cy="410" r="28" fill="#e9c46a"/>
+    <!-- 泡沫气泡 -->
+    <circle cx="578" cy="285" r="10" fill="#fffdf8"/>
+    <circle cx="624" cy="302" r="14" fill="#fffdf8"/>
+    <circle cx="598" cy="245" r="7" fill="#fffdf8"/>
+  </g>
+  <!-- 三只巨大的巨头西装袖口从左、右、上三方切分汽水瓶 -->
+  <!-- 左巨头 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="0" y="250" width="335" height="92" fill="#1d3557"/>
+    <rect x="315" y="250" width="36" height="92" fill="#fffdf8"/>
+    <path d="M351 258 H455 C478 258, 478 334, 455 334 H351 Z" fill="#e9c46a"/>
+  </g>
+  <!-- 右巨头 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="865" y="365" width="335" height="92" fill="#161513"/>
+    <rect x="849" y="365" width="36" height="92" fill="#fffdf8"/>
+    <path d="M849 373 H745 C722 373, 722 449, 745 449 H849 Z" fill="#e9c46a"/>
+  </g>
+  <!-- 上方巨头（拿着巨型切分虚线） -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="835" y="0" width="96" height="165" fill="#457b9d"/>
+    <rect x="835" y="145" width="96" height="32" fill="#fffdf8"/>
+    <path d="M842 177 V245 C842 268, 924 268, 924 245 V177 Z" fill="#e9c46a"/>
+  </g>
+  <!-- 货架上被挤到边缘的小汽水瓶剪影 -->
+  <g stroke="#161513" stroke-width="3" fill="#ece5d5">
+    <rect x="165" y="445" width="42" height="100" rx="8"/>
+    <rect x="225" y="458" width="38" height="87" rx="8"/>
+    <rect x="965" y="450" width="40" height="95" rx="8"/>
+  </g>
+</svg>

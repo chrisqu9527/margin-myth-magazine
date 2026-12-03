@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A massive hydroelectric dam dividing abundant blue water from cracked desert earth beside pyramids">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 暖太阳 -->
+  <circle cx="965" cy="145" r="56" fill="#e9c46a" stroke="#161513" stroke-width="4"/>
+  <!-- 左侧：蓄满的深蓝水库 -->
+  <path d="M0 285 Q130 265 260 285 T520 285 L520 675 L0 675 Z" fill="#1d3557"/>
+  <g stroke="#457b9d" stroke-width="4" stroke-linecap="round">
+    <path d="M55 355 Q130 340 205 355"/>
+    <path d="M240 420 Q330 405 420 420"/>
+    <path d="M90 500 Q190 485 290 500"/>
+  </g>
+  <!-- 中央：宏伟混凝土大坝与泄洪道 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <polygon points="495,180 655,180 710,595 455,595" fill="#fffdf8"/>
+    <rect x="495" y="180" width="160" height="32" fill="#9e2a2b"/>
+    <!-- 发电涡轮拱门 -->
+    <rect x="520" y="455" width="36" height="140" rx="18" fill="#1d3557"/>
+    <rect x="580" y="455" width="36" height="140" rx="18" fill="#1d3557"/>
+    <!-- 闪电发电意象 -->
+    <polygon points="575,255 542,330 578,330 555,405 620,312 582,312" fill="#e9c46a"/>
+  </g>
+  <!-- 右侧：干裂的沙漠土地与远方金字塔 -->
+  <path d="M685 450 L1200 450 L1200 675 L685 675 Z" fill="#e5d6b5" stroke="#161513" stroke-width="4"/>
+  <!-- 干涸河床裂纹 -->
+  <g fill="none" stroke="#9e2a2b" stroke-width="3.5" stroke-linecap="round">
+    <polyline points="750,510 815,545 865,525 940,575"/>
+    <polyline points="815,545 790,610"/>
+    <polyline points="960,505 1030,550 1110,535"/>
+    <polyline points="1030,550 1015,620"/>
+  </g>
+  <!-- 远方金字塔 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <polygon points="825,450 945,275 1065,450" fill="#e9c46a"/>
+    <polygon points="945,275 1065,450 985,450" fill="#d4a353"/>
+    <polygon points="1015,450 1095,335 1175,450" fill="#fffdf8"/>
+  </g>
+</svg>

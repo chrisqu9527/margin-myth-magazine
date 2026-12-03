@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A heavy compute server block bending and cracking a fragile nonprofit charter scroll">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 底部弯曲折断的古典宪章卷轴 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <!-- 左半卷轴 -->
+    <path d="M165 450 L565 485 L540 565 L165 535 Z" fill="#fffdf8"/>
+    <ellipse cx="165" cy="492" rx="24" ry="44" fill="#e9c46a"/>
+    <!-- 右半卷轴 -->
+    <path d="M625 485 L1035 450 L1035 535 L650 565 Z" fill="#fffdf8"/>
+    <ellipse cx="1035" cy="492" rx="24" ry="44" fill="#e9c46a"/>
+    <!-- 断裂火花 -->
+    <polyline points="580,470 598,525 618,470" fill="none" stroke="#9e2a2b" stroke-width="5"/>
+    <!-- 红色火漆印章 -->
+    <circle cx="290" cy="498" r="24" fill="#9e2a2b"/>
+  </g>
+  <!-- 压在卷轴正中央的巨型重磅算力芯片/机柜 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="405" y="135" width="390" height="310" rx="16" fill="#1d3557"/>
+    <rect x="455" y="185" width="290" height="210" rx="8" fill="#161513"/>
+    <!-- 内部发光算力矩阵 -->
+    <g fill="#e9c46a" stroke="none">
+      <rect x="495" y="220" width="55" height="55" rx="6"/>
+      <rect x="572" y="220" width="55" height="55" rx="6" fill="#9e2a2b"/>
+      <rect x="649" y="220" width="55" height="55" rx="6"/>
+      <rect x="495" y="298" width="55" height="55" rx="6" fill="#457b9d"/>
+      <rect x="572" y="298" width="55" height="55" rx="6"/>
+      <rect x="649" y="298" width="55" height="55" rx="6" fill="#457b9d"/>
+    </g>
+    <!-- 芯片针脚 -->
+    <g stroke="#161513" stroke-width="6" stroke-linecap="round">
+      <line x1="365" y1="210" x2="405" y2="210"/>
+      <line x1="365" y1="290" x2="405" y2="290"/>
+      <line x1="365" y1="370" x2="405" y2="370"/>
+      <line x1="795" y1="210" x2="835" y2="210"/>
+      <line x1="795" y1="290" x2="835" y2="290"/>
+      <line x1="795" y1="370" x2="835" y2="370"/>
+    </g>
+  </g>
+  <!-- 向下压迫的重压箭头 -->
+  <g fill="#9e2a2b" stroke="#161513" stroke-width="3.5" stroke-linejoin="round">
+    <polygon points="585,45 615,45 615,92 640,92 600,126 560,92 585,92"/>
+  </g>
+</svg>

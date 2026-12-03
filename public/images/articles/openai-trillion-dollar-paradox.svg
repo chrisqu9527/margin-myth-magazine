@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A giant rocket soaring upward while burning stacks of banknotes as fuel">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 背景轨道弧线 -->
+  <path d="M120 620 Q520 560 940 120" fill="none" stroke="#d8d2c5" stroke-width="3" stroke-dasharray="10 10"/>
+  <!-- 燃烧的钞票尾焰与烟云 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <path d="M220 565 C270 480, 390 430, 515 395 L575 455 C470 535, 345 605, 220 565 Z" fill="#e9c46a"/>
+    <path d="M315 530 C360 475, 435 445, 520 420 L552 452 C480 505, 395 545, 315 530 Z" fill="#9e2a2b"/>
+    <!-- 飘散的纸钞块 -->
+    <rect x="215" y="455" width="95" height="52" rx="6" transform="rotate(-22 260 480)" fill="#457b9d"/>
+    <rect x="330" y="545" width="95" height="52" rx="6" transform="rotate(14 375 570)" fill="#fffdf8"/>
+    <rect x="145" y="535" width="85" height="46" rx="6" transform="rotate(-8 185 558)" fill="#fffdf8"/>
+  </g>
+  <!-- 冲天火箭 -->
+  <g transform="translate(690, 290) rotate(42)" stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <path d="M0 -185 C65 -110, 72 20, 62 125 H-62 C-72 20, -65 -110, 0 -185 Z" fill="#fffdf8"/>
+    <path d="M0 -185 C34 -145, 48 -100, 52 -75 H-52 C-48 -100, -34 -145, 0 -185 Z" fill="#9e2a2b"/>
+    <circle cx="0" cy="-12" r="32" fill="#1d3557"/>
+    <circle cx="0" cy="-12" r="14" fill="#e9c46a"/>
+    <!-- 火箭尾翼 -->
+    <polygon points="-62,55 -118,138 -56,125" fill="#1d3557"/>
+    <polygon points="62,55 118,138 56,125" fill="#1d3557"/>
+    <rect x="-42" y="125" width="84" height="22" rx="4" fill="#161513"/>
+  </g>
+  <!-- 星星点缀 -->
+  <g fill="#e9c46a" stroke="#161513" stroke-width="3">
+    <circle cx="980" cy="145" r="14"/>
+    <circle cx="1055" cy="240" r="9" fill="#9e2a2b"/>
+    <circle cx="485" cy="140" r="11" fill="#1d3557"/>
+  </g>
+</svg>

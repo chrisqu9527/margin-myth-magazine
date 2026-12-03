@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Two giant translucent bubbles balancing precariously on a single tiny microchip">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <!-- 底部支撑台与微小的核心硅芯片 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="180" y="575" width="840" height="22" rx="6" fill="#161513"/>
+    <!-- 中央微芯片基座 -->
+    <polygon points="545,575 600,475 655,575" fill="#e9c46a"/>
+    <rect x="556" y="425" width="88" height="62" rx="8" fill="#161513"/>
+    <rect x="576" y="440" width="48" height="32" rx="4" fill="#e9c46a"/>
+  </g>
+  <!-- 左侧巨型藏青泡沫 -->
+  <g stroke="#161513" stroke-width="4">
+    <circle cx="405" cy="275" r="185" fill="#1d3557" fill-opacity="0.82"/>
+    <path d="M295 190 A135 135 0 0 1 395 128" fill="none" stroke="#fffdf8" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="282" cy="222" r="9" fill="#fffdf8" stroke="none"/>
+  </g>
+  <!-- 右侧巨型绯红泡沫 -->
+  <g stroke="#161513" stroke-width="4">
+    <circle cx="795" cy="275" r="185" fill="#9e2a2b" fill-opacity="0.82"/>
+    <path d="M685 190 A135 135 0 0 1 785 128" fill="none" stroke="#fffdf8" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="672" cy="222" r="9" fill="#fffdf8" stroke="none"/>
+  </g>
+  <!-- 两个泡沫共同压在芯片支点上的连接张力线 -->
+  <g stroke="#161513" stroke-width="4" stroke-dasharray="8 8">
+    <line x1="515" y1="420" x2="570" y2="445"/>
+    <line x1="685" y1="420" x2="630" y2="445"/>
+  </g>
+  <!-- 顶部悬着的一根小针（危机意象） -->
+  <g stroke="#161513" stroke-width="4" stroke-linecap="round">
+    <line x1="600" y1="32" x2="600" y2="145"/>
+    <circle cx="600" cy="32" r="14" fill="#e9c46a"/>
+  </g>
+</svg>

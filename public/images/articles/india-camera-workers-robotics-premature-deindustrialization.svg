@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Camera-wearing workers streaming motion data to a distant robotic arm">
+  <rect width="1200" height="675" fill="#f7f4ec"/>
+  <g stroke="#e0d8c6" stroke-width="1"><line x1="0" y1="540" x2="1200" y2="540"/><line x1="600" y1="60" x2="600" y2="615" stroke-dasharray="6 8"/></g>
+  <!-- 左侧：头戴摄像头的工人剪影与动作流 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <circle cx="250" cy="245" r="56" fill="#e9c46a"/>
+    <path d="M160 540 C160 390, 340 390, 340 540 Z" fill="#1d3557"/>
+    <!-- 头戴绑带与微型摄像头 -->
+    <rect x="192" y="218" width="116" height="22" rx="6" fill="#161513"/>
+    <rect x="292" y="205" width="54" height="44" rx="8" fill="#9e2a2b"/>
+    <circle cx="328" cy="227" r="13" fill="#fffdf8"/>
+    <circle cx="328" cy="227" r="5" fill="#161513"/>
+    <!-- 双手折叠衣服/物件的示意方块 -->
+    <rect x="330" y="425" width="115" height="68" rx="8" fill="#fffdf8"/>
+    <line x1="330" y1="459" x2="445" y2="459" stroke="#9e2a2b" stroke-width="3"/>
+  </g>
+  <!-- 中间：拍摄光束与数据虚线流 -->
+  <polygon points="348,227 590,140 590,320" fill="#e9c46a" opacity="0.22"/>
+  <g fill="none" stroke="#9e2a2b" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round">
+    <path d="M365 227 C490 227, 560 190, 710 230"/>
+    <path d="M365 250 C500 280, 580 315, 730 275"/>
+  </g>
+  <g fill="#9e2a2b" stroke="#161513" stroke-width="3">
+    <rect x="495" y="198" width="22" height="22" rx="4"/>
+    <rect x="570" y="268" width="22" height="22" rx="4"/>
+    <circle cx="645" cy="225" r="11" fill="#e9c46a"/>
+  </g>
+  <!-- 右侧：高耸的未来感机械臂 -->
+  <g stroke="#161513" stroke-width="4" stroke-linejoin="round">
+    <rect x="820" y="480" width="200" height="60" rx="8" fill="#1d3557"/>
+    <path d="M900 480 L840 310 L895 292 L955 480 Z" fill="#fffdf8"/>
+    <path d="M845 310 L740 235 L772 198 L890 275 Z" fill="#457b9d"/>
+    <circle cx="868" cy="300" r="24" fill="#9e2a2b"/>
+    <circle cx="925" cy="480" r="20" fill="#e9c46a"/>
+    <!-- 机械爪 -->
+    <path d="M745 215 L698 188 L712 170 L762 198 Z" fill="#161513"/>
+    <path d="M745 228 L698 258 L714 274 L762 242 Z" fill="#161513"/>
+  </g>
+</svg>

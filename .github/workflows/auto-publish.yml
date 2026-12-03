@@ -1,0 +1,51 @@
+name: 自动体检并发布云主机来稿
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify-and-publish:
+    # 仅对云主机自动提交的 draft/* 分支执行自动合并，避免误合其他开发 PR
+    if: startsWith(github.head_ref, 'draft/')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取 PR 合并后代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 执行 Astro 构建与 Frontmatter 严格校验
+        id: build_check
+        run: npm run build
+
+      - name: 体检通过：自动合并到 main 并清理草稿分支
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "✅ Astro 构建与 Frontmatter 体检全部通过，正在自动合并到 \`main\` 并触发线上发布（约 30 秒后可在 https://marginandmyth.com 查看）。"
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
+
+      - name: 体检失败：拦截合并并留言提醒
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body "❌ Astro 构建体检未通过，已自动拦截合并以保护线上站点。请点击上方 Actions 日志检查文章 YAML Frontmatter 或 Markdown 语法。"

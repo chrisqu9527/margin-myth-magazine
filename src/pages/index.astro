@@ -10,6 +10,8 @@ const allArticles = (await getCollection('articles')).sort((a, b) =>
 
 const leadArticle = allArticles.find((a) => a.data.featured) || allArticles[0];
 const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
+// 右侧栏固定只展示最新 3 篇，保持首屏左右高度视觉平衡；全部文章在下方三栏网格完整展示
+const sidebarArticles = otherArticles.slice(0, 3);
 ---
 
 <MagazineLayout title="Front Page — Issue 01">
@@ -52,7 +54,7 @@ const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
         <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); border-bottom: 1px solid var(--rule-heavy); padding-bottom: 8px;">
           Editor's Dispatches · Issue 01
         </div>
-        {otherArticles.map((art) => (
+        {sidebarArticles.map((art) => (
           <article class="sidebar-story">
             <span class="kicker">{art.data.category}</span>
             <a href={`/articles/${art.id}`}>
@@ -116,7 +118,7 @@ const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
               <p>{art.data.subtitle}</p>
             </div>
             <div class="byline" style="border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
-              <span>{art.data.issue}</span>
+              <span>{art.data.pubDate}</span>
               <span>·</span>
               <span>{art.data.readTime}</span>
             </div>

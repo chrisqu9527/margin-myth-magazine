@@ -33,7 +33,7 @@ jobs:
       - name: 配置 Node.js 环境
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: 安装依赖
@@ -78,6 +78,7 @@ jobs:
         if: success() && steps.check_cf_secret.outputs.has_token == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
+          wranglerVersion: "4.171.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.MARGIN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '6db9ed5412dde8b11e0a18f821810abc' }}
 
@@ -114,7 +115,7 @@ jobs:
       - name: 配置 Node.js 环境
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: 安装依赖
@@ -139,5 +140,6 @@ jobs:
         if: steps.check_cf_secret.outputs.has_token == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
+          wranglerVersion: "4.171.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.MARGIN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '6db9ed5412dde8b11e0a18f821810abc' }}

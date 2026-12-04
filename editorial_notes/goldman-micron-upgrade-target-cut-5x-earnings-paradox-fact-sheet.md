@@ -1,0 +1,10 @@
+# Fact Sheet: goldman-micron-upgrade-target-cut-5x-earnings-paradox
+
+- **Category**: Markets & Capital (`featured: true`)
+- **Trigger Signal (x-invest-radar Grok)**: `[US_STOCK | score=4 | BULLISH] 高盛改口买入美光，目标价却砍了150美元`
+- **Verified Primary Sources**:
+  1. [Nasdaq / Fintel (Dec 4, 2026)](https://www.nasdaq.com/articles/goldman-sachs-upgrades-micron-technology-buy-neutral): Goldman Sachs upgraded MU Neutral -> Buy on Dec 3, 2026; Dec 2 close $720.00 (+19.97% 1W from $600.17 on Nov 25, -13.57% 1M from $833.06 on Nov 2); Sept 30 FQ4 EPS $33.42 vs $32.5625 est (+2.63%), revenue $54,229M vs $52,601M est; next earnings Dec 17, 2026 after close; consensus target mean $1,510.68.
+  2. [TradingKey (Dec 4, 2026)](https://www.tradingkey.com/analysis/stocks/us-stocks/262334806-goldman-upgrades-micron-cuts-target-mu-810-87-december-4-2026-tradingkey): Analyst James Schneider cut target $1,250 -> $1,100 citing 2028 supply risk; Dec 3 close $761.10 (+5.78%), 37.3% below June 25 record close $1,213.56, ~5x annualized guided EPS ($38.15 ± $1.00); FQ1 GM guide ~86.25% vs FQ4 87.0%; Core Data Center $18.00B vs $1.58B YoY, GM 90% vs 41%; 45 of 49 analysts Buy/Strong Buy; key levels $810.87 resistance, $657.10 / $585.34 support.
+  3. [Investing.com (Dec 2, 2026)](https://www.investing.com/news/stock-market-news/micron-sees-memory-shortages-deepening-through-2028-as-ai-demand-reshapes-industry-5059182): CEO Sanjay Mehrotra (Dec 1) 26 multi-year deals with $32B deposits/commitments, take-or-pay & price floors; industry supply growth low-20% in 2027-2028 due to HBM4/HBM4E/LP6 wafer intensity; CFO Mark Murphy construction ~1/3 of FY26 capex -> nearly 1/2 in FY27, Street FY27 capex mid-$50B.
+  4. [BigGo Finance (Dec 2, 2026)](https://finance.biggo.com/news/c2c6b1bd-743e-4a88-ad52-5f8b849fbbb1): Nov commodity NAND fixed contract prices fell 8% (first drop since Dec 2024); Citigroup cut NAND / raised DRAM; Morningstar warned of sharp downturn after 2028 peak.
+  5. [Nasdaq (Dec 4, 2026)](https://www.nasdaq.com/articles/should-you-buy-micron-stock-dec-17): Stock down ~32% since Sept 30 earnings; decelerating price gains vs outright price drops.

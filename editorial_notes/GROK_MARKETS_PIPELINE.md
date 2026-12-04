@@ -4,13 +4,12 @@
 
 ---
 
-## 一、硬性选题配额（纠偏规则）
+## 一、硬性发稿频率与选题配额（提量 + 纠偏规则）
 
-云主机每次批量发稿（2 篇/批）必须遵守以下配额：
-
-- **至少 1 篇** 必须是 `category: "Markets & Capital"`（题材来源：Grok 股票/宏观异动雷达 + SEC 财报/业绩会/市场定价数据）。
-- **至多 1 篇** 来自 `AI & Silicon` / `Investigations` / `The Margin` / `Briefings`；其中 `AI & Silicon` 占全周发稿比例上限控制在 **≤ 30%**。
-- 每天两篇中，优先将更具广度与投资含金量的 `Markets & Capital` 或深度调查设为 `featured: true`（决定首页左侧 Cover Story）。
+- **目标日更频率**：**每天 3 批 × 2 篇 = 6 篇/天**（推荐北京时间 **08:30 美股盘后 / 13:30 亚太与中概 / 21:30 美股盘前** 各跑 1 批，与 `x-invest-radar` 的早中晚 Grok 采集节奏对齐）。
+- **每批配额**：每次批量 2 篇中，**至少 1 篇** 必须是 `category: "Markets & Capital"`（全天至少 3 篇投资/财报/资本市场文章）；**至多 1 篇** 来自 `AI & Silicon` / `Investigations` / `The Margin` / `Briefings`。
+- **防偏科上限**：`AI & Silicon` 占全周总发稿量的比例上限控制在 **≤ 25% ~ 30%**。
+- **头版置顶规则**：每批 2 篇中，优先将更具广度与投资含金量的 `Markets & Capital` 或深度调查设为 `featured: true`（决定首页左侧 Cover Story）。
 
 ---
 

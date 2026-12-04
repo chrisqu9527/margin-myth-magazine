@@ -1,0 +1,11 @@
+# Fact Sheet: us-china-six-decrees-business-advisory-compliance-trap
+
+- **Category**: Briefings (`featured: false`)
+- **Trigger Signal (x-invest-radar Grok)**: `[MACRO | score=4 | WATCH] 美国三部门警告：在中国做生意风险升高`
+- **Verified Primary Sources**:
+  1. [U.S. State Department Media Note (Nov 30, 2026)](https://www.state.gov/releases/office-of-the-spokesman/2026/11/china-business-advisory-recent-china-state-council-decrees-represent-heightened-risks-for-american-businesses-operating-in-or-doing-business-with-the-peoples-republic-of-china): Joint State/DHS/USTR advisory listing State Council Decrees 834, 835, 837, 839, 841, 842 and exact U.S. statutory collisions (DHS/CBP, OFAC, BIS, USTR, SEC/PCAOB, CFIUS).
+  2. [U.S. State Department Press Release (Nov 30, 2026)](https://www.state.gov/releases/office-of-the-spokesman/2026/11/united-states-warns-of-heightened-risks-for-american-businesses-operating-in-china): Summary of six decrees and heightened operational/legal risks.
+  3. [Asia Times (Dec 4, 2026)](https://asiatimes.com/2026/12/china-tightens-outbound-investment-rules-as-us-flags-seizure-risks/): Exact effective dates of decrees (834 Mar 31, 835 Apr 7, 839 Jun 15, 837 Jul 1, 841 Sep 15) and European context (UK seizing British Steel Apr 2025/nationalizing 2026; Netherlands freezing Wingtech's Nexperia Sept 2025/suspending Nov).
+  4. [Quartz (Dec 2, 2026)](https://qz.com/trump-administration-china-business-advisory-legal-risks-120126): Ministry of Justice invoked Decree 835 on May 15 and Aug 19, 2026 to bar cooperation with EU probes of Nuctech and JD.com.
+  5. [Manufacturing Mag (Dec 2, 2026)](https://www.manufacturingmag.com/article/is-your-china-supplier-audit-now-a-legal-risk): Primary Chinese text review of Decree 834 (signed by Premier Li Qiang Mar 31, posted Apr 7, 2026), Article 13 reaching "any organization or individual".
+  6. [CASRAI / Reuters (Dec 2, 2026)](https://casrai.org/news/china-rejects-us-business-advisory-research-technology-risks-2026) & [Global Times (Dec 2, 2026)](https://www.globaltimes.cn/page/202612/1375459.shtml): MOFCOM Dec 1 rejection calling advisory a smear/interference and citing U.S. unilateral restrictions; zero new U.S. sanctions announced.

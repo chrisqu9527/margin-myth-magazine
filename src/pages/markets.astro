@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+
+// 读取全部文章并按发布日期倒序排列
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  b.data.pubDate.localeCompare(a.data.pubDate)
+);
+
+// 优先展示 Markets & Capital 栏目文章
+const marketArticles = allArticles.filter((a) => a.data.category === 'Markets & Capital');
+// 精选既有归档中涉及资本循环、估值与财报结构的延伸阅读
+const capitalArchiveIds = new Set([
+  'nvidia-circular-economy',
+  'openai-trillion-dollar-paradox',
+  'adobe-ai-clone-saas-monopoly-cracks',
+  'nvidia-megaspeed-singapore-cloud-loophole-china-pivot',
+  'root-beer-cartel-soda-consolidation',
+  'saudi-vision-2030-mbs-social-pact',
+]);
+const archiveCapitalArticles = allArticles.filter(
+  (a) => a.data.category !== 'Markets & Capital' && capitalArchiveIds.has(a.id)
+);
+---
+
+<MagazineLayout
+  title="Markets & Capital — Equity, Macro & Capital Flows"
+  description="Evidence-backed dispatches on US equities, China assets, earnings forensics, valuation spreads, and global macro capital flows."
+  canonicalPath="/markets"
+>
+  <div class="container">
+    <section style="padding: 40px 0 32px; border-bottom: 1px solid var(--rule-heavy); margin-bottom: 40px;">
+      <span class="kicker">SECTION DESK · EQUITY &amp; MACRO</span>
+      <h1 style="font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; margin: 10px 0 14px;">
+        Markets &amp; Capital
+      </h1>
+      <p style="font-size: 1.08rem; color: var(--ink-secondary); max-width: 760px; margin: 0;">
+        Earnings forensics, balance-sheet incentives, valuation repricing, and cross-border capital flows across US equities, China assets, commodities, and macro rates—verified against public filings and primary market disclosures.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 56px;">
+      <div class="section-header">
+        <h2>Latest Market Dispatches</h2>
+        <span>{marketArticles.length} PUBLISHED</span>
+      </div>
+
+      {marketArticles.length > 0 ? (
+        <div class="article-grid">
+          {marketArticles.map((art) => (
+            <article class="article-card">
+              <div>
+                {art.data.coverImage ? (
+                  <a href={`/articles/${art.id}`} class="card-thumb-link">
+                    <img
+                      class="card-thumb-img"
+                      src={art.data.coverImage}
+                      alt={art.data.coverAlt || art.data.title}
+                      loading="lazy"
+                    />
+                  </a>
+                ) : art.data.keyFigures.length > 0 ? (
+                  <a href={`/articles/${art.id}`} class="card-stat-banner">
+                    <span class="card-stat-num">{art.data.keyFigures[0].value}</span>
+                    <span class="card-stat-label">{art.data.keyFigures[0].label}</span>
+                  </a>
+                ) : null}
+                <span class="kicker">{art.data.category}</span>
+                <a href={`/articles/${art.id}`}>
+                  <h3>{art.data.title}</h3>
+                </a>
+                <p>{art.data.subtitle}</p>
+              </div>
+              <div class="byline" style="border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
+                <span>{art.data.pubDate}</span>
+                <span>·</span>
+                <span>{art.data.readTime}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div style="background: var(--bg-subtle); padding: 28px 26px; border-left: 3px solid var(--ink-primary);">
+          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
+            DESK INITIALIZED · PIPELINE CONNECTED
+          </div>
+          <p style="margin: 0; color: var(--ink-secondary); font-size: 0.96rem;">
+            New <strong>Markets &amp; Capital</strong> dispatches (equity earnings breakdowns, valuation spreads, and macro capital-flow briefs) are automatically published here as soon as they clear editorial verification.
+          </p>
+        </div>
+      )}
+    </section>
+
+    {archiveCapitalArticles.length > 0 && (
+      <section style="margin-bottom: 56px;">
+        <div class="section-header">
+          <h2>From the Archive · Capital &amp; Valuation</h2>
+          <span>{archiveCapitalArticles.length} SELECTED</span>
+        </div>
+        <div class="article-grid">
+          {archiveCapitalArticles.map((art) => (
+            <article class="article-card">
+              <div>
+                {art.data.coverImage ? (
+                  <a href={`/articles/${art.id}`} class="card-thumb-link">
+                    <img
+                      class="card-thumb-img"
+                      src={art.data.coverImage}
+                      alt={art.data.coverAlt || art.data.title}
+                      loading="lazy"
+                    />
+                  </a>
+                ) : art.data.keyFigures.length > 0 ? (
+                  <a href={`/articles/${art.id}`} class="card-stat-banner">
+                    <span class="card-stat-num">{art.data.keyFigures[0].value}</span>
+                    <span class="card-stat-label">{art.data.keyFigures[0].label}</span>
+                  </a>
+                ) : null}
+                <span class="kicker">{art.data.category}</span>
+                <a href={`/articles/${art.id}`}>
+                  <h3>{art.data.title}</h3>
+                </a>
+                <p>{art.data.subtitle}</p>
+              </div>
+              <div class="byline" style="border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
+                <span>{art.data.pubDate}</span>
+                <span>·</span>
+                <span>{art.data.readTime}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</MagazineLayout>

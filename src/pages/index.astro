@@ -12,6 +12,8 @@ const leadArticle = allArticles.find((a) => a.data.featured) || allArticles[0];
 const otherArticles = allArticles.filter((a) => a.id !== leadArticle.id);
 // 右侧栏固定只展示最新 3 篇，保持首屏左右高度视觉平衡；全部文章在下方三栏网格完整展示
 const sidebarArticles = otherArticles.slice(0, 3);
+// 独立提取「Markets & Capital」栏目最新 3 篇，在首页建立固定投资与资本市场阵地
+const marketArticles = allArticles.filter((a) => a.data.category === 'Markets & Capital').slice(0, 3);
 // 仅创刊号原配 3 篇保留预设数据图，其余文章优先展示专属通俗插画封面
 const legacyChartIds = new Set([
   'openai-trillion-dollar-paradox',
@@ -118,6 +120,51 @@ const showLeadLegacyChart = !leadArticle.data.coverImage && legacyChartIds.has(l
       </form>
     </section>
     */}
+
+    <!-- 投资与资本市场专属版块（有 Markets & Capital 新稿时自动在首页高亮展示） -->
+    {marketArticles.length > 0 && (
+      <section id="markets-capital" style="margin-bottom: 56px;">
+        <div class="section-header">
+          <h2>Markets &amp; Capital · Equity &amp; Macro Dispatches</h2>
+          <a href="/markets" style="font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;">
+            View All Markets →
+          </a>
+        </div>
+        <div class="article-grid">
+          {marketArticles.map((art) => (
+            <article class="article-card">
+              <div>
+                {art.data.coverImage ? (
+                  <a href={`/articles/${art.id}`} class="card-thumb-link">
+                    <img
+                      class="card-thumb-img"
+                      src={art.data.coverImage}
+                      alt={art.data.coverAlt || art.data.title}
+                      loading="lazy"
+                    />
+                  </a>
+                ) : art.data.keyFigures.length > 0 ? (
+                  <a href={`/articles/${art.id}`} class="card-stat-banner">
+                    <span class="card-stat-num">{art.data.keyFigures[0].value}</span>
+                    <span class="card-stat-label">{art.data.keyFigures[0].label}</span>
+                  </a>
+                ) : null}
+                <span class="kicker">{art.data.category}</span>
+                <a href={`/articles/${art.id}`}>
+                  <h3>{art.data.title}</h3>
+                </a>
+                <p>{art.data.subtitle}</p>
+              </div>
+              <div class="byline" style="border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
+                <span>{art.data.pubDate}</span>
+                <span>·</span>
+                <span>{art.data.readTime}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <!-- 全部创刊号文章 3 栏网格 -->
     <section id="ai-silicon">

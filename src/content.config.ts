@@ -7,7 +7,7 @@ const articles = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    category: z.enum(['Investigations', 'The Margin', 'AI & Silicon', 'Briefings']),
+    category: z.enum(['Markets & Capital', 'Investigations', 'The Margin', 'AI & Silicon', 'Briefings']),
     issue: z.string().default('Issue 01'),
     pubDate: z.string(),
     readTime: z.string(),

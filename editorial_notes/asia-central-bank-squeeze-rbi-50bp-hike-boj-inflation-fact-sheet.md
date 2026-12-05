@@ -1,0 +1,11 @@
+# Fact Sheet: asia-central-bank-squeeze-rbi-50bp-hike-boj-inflation
+
+- **Category**: Briefings (`featured: false`)
+- **Trigger Signal**: Dec 4, 2026 breaking APAC central bank decisions (RBI surprise 50-bp hike + Reuters BOJ inflation risk warning)
+- **Verified Primary Sources**:
+  1. [The Hindu (Dec 4, 2026)](https://www.thehindu.com/business/Economy/rbi-mpc-monetary-policy-updates-december-4-2026/article71775878.ece): RBI raised repo rate 50 bps to 6.00% (5-1 vote, 6th member wanted 25 bps), 2nd hike in 3 months (after Oct 25 bps to 5.5%); Governor Sanjay Malhotra upgraded FY27 GDP forecast to 7.5% from 7.1%, CPI 5.3%, core 4.3%; Rupee fell 3 paise to close at 93/USD.
+  2. [The Indian Express (Dec 5, 2026)](https://indianexpress.com/article/explained/explained-economics/rbi-repo-rate-hike-inflation-growth-trade-off-economic-outlook-2026-10992237/): Oct CPI crossed 6%; DBS Senior Economist Radhika Rao sees another 25 bps to 6.25% with risk of more hikes.
+  3. [TradingView / Moody's (Dec 4, 2026)](https://www.tradingview.com/news/moodys:e5f52468658cd:0-banks-lift-markets-after-rbi-s-surprise-50-bps-rate-hike/): Largest RBI hike since Sept 2022; SDF 5.75%, MSF/Bank Rate 6.25%; Sensex +0.59% to 83,857, Nifty50 +0.24% to 25,709; Axis Bank +3.55%, Kotak Mahindra +2.56%; Qode Advisors Rishabh Nahar quote.
+  4. [CNA / Reuters (Dec 4, 2026)](https://www.channelnewsasia.com/business/boj-sees-rising-inflation-risks-no-wage-price-spiral-sources-say-6604376): BOJ all but certain to hike 25 bps to 1.5% on Dec 17-18; markets see 1.75%-2.0% by June 2027; insiders warn of upside price risks next year without wage-price spiral.
+  5. [MLQ.ai / Reuters (Dec 4, 2026)](https://mlq.ai/news/bank-of-japan-may-raise-rates-more-than-markets-expect-sources-say/): Teikoku Databank 4,144 food price hikes planned by April (4x all of 2026); Oct ocean freight +120% YoY; wholesale prices +7.1%; next-FY government budget requests 143 trillion yen ($896B).
+  6. [BigGo Finance / Reuters (Nov 30, 2026)](https://finance.biggo.com/news/8bc797c0-22ba-454f-8ccd-0d9e11297b3f): Former BOJ board member Eiji Maeda sees terminal rate at 2.0%-2.25% and possible March 2027 hike; >80% of Reuters economists expect Dec hike.
